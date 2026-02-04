@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Contact</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-bg"></div>
+  <div class="bg-overlay"></div>
+
+  <header class="site-header">
+    <h1 class="site-title">Contact</h1>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero reveal">
+      <p class="eyebrow">Support</p>
+      <h2>Let's talk</h2>
+      <p class="sub">Questions, feedback, or suggestions? We're listening.</p>
+    </section>
+
+    <section class="content-card reveal delay-1">
+      <h3>Reach us</h3>
+      <p>Email: gamingzone@gmail.com</p>
+
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-head">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path d="M12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-6-6V4z"></path>
+                <path d="M12 12l4-2" stroke="currentColor" stroke-width="2" fill="none"></path>
+              </svg>
+            </span>
+            <h4>Response Time</h4>
+          </div>
+          <p>Usually within 24 hours.</p>
+        </div>
+        <div class="info-item">
+          <div class="info-head">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path d="M5 6h14v12H5z"></path>
+                <path d="M5 9h14" stroke="currentColor" stroke-width="2" fill="none"></path>
+              </svg>
+            </span>
+            <h4>Support Hours</h4>
+          </div>
+          <p>Mon-Sat, 10 AM - 7 PM.</p>
+        </div>
+        <div class="info-item">
+          <div class="info-head">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path d="M12 3a7 7 0 0 0-7 7c0 5 7 11 7 11s7-6 7-11a7 7 0 0 0-7-7zm0 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4z"></path>
+              </svg>
+            </span>
+            <h4>Location</h4>
+          </div>
+          <p>Online, worldwide.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Support</a>
+    </div>
+    <p>(c) 2026 Gaming Zone. Curated PC games, fast.</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = document.getElementById("siteNav");
+    if(toggle && nav){
+      toggle.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("open");
+        toggle.classList.toggle("open", isOpen);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-auth.js"></script>
+</body>
+</html>
+

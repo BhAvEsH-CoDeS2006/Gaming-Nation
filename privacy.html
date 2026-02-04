@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Privacy Policy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-bg"></div>
+  <div class="bg-overlay"></div>
+
+  <header class="site-header">
+    <h1 class="site-title">Privacy Policy</h1>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="content-card">
+      <h3>Overview</h3>
+      <p>
+        We respect your privacy. This site collects only the information needed
+        to authenticate users and improve the experience.
+      </p>
+      <h3>Data We Store</h3>
+      <p>Email address and basic account identifiers via Firebase Authentication.</p>
+      <h3>Cookies</h3>
+      <p>Authentication uses browser storage to keep you signed in if you choose.</p>
+      <h3>Contact</h3>
+      <p>If you have questions, contact us at gamingzone@gmail.com.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Support</a>
+    </div>
+    <p>(c) 2026 Gaming Zone. Curated PC games, fast.</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = document.getElementById("siteNav");
+    if(toggle && nav){
+      toggle.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("open");
+        toggle.classList.toggle("open", isOpen);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-auth.js"></script>
+</body>
+</html>
+

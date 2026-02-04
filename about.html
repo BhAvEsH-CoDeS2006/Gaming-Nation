@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>About</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="app-bg"></div>
+  <div class="bg-overlay"></div>
+
+  <header class="site-header">
+    <h1 class="site-title">About</h1>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <nav class="site-nav" id="siteNav">
+      <a href="index.html">Home</a>
+      <a href="games.html">Games</a>
+      <a href="about.html" class="active">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="login.html">Login</a>
+    </nav>
+  </header>
+
+  <main class="page">
+    <section class="hero reveal">
+      <p class="eyebrow">Our Story</p>
+      <h2>Gaming Zone is built for focused discovery</h2>
+      <p class="sub">We keep things clean, fast, and performance-first.</p>
+    </section>
+
+    <section class="content-card reveal delay-1">
+      <h3>Why this library exists</h3>
+      <p>
+        Gaming Zone helps you explore PC games with quick, clear system requirements
+        and a visual-first layout. The goal is simple: let you decide fast and play more.
+      </p>
+      <div class="info-grid">
+        <div class="info-item">
+          <div class="info-head">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path d="M4 6h16v2H4zM4 11h16v2H4zM4 16h10v2H4z"></path>
+              </svg>
+            </span>
+            <h4>Curated Lists</h4>
+          </div>
+          <p>Balanced picks from story, competitive, and open-world genres.</p>
+        </div>
+        <div class="info-item">
+          <div class="info-head">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path d="M4 4h7v7H4zM13 4h7v4h-7zM13 10h7v10h-7zM4 13h7v7H4z"></path>
+              </svg>
+            </span>
+            <h4>Smart Layout</h4>
+          </div>
+          <p>Cards and details pages optimized for clarity and speed.</p>
+        </div>
+        <div class="info-item">
+          <div class="info-head">
+            <span class="icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" role="img" focusable="false">
+                <path d="M12 4a8 8 0 1 0 8 8h-2a6 6 0 1 1-6-6V4z"></path>
+                <path d="M12 12l5-5" stroke="currentColor" stroke-width="2" fill="none"></path>
+              </svg>
+            </span>
+            <h4>Performance First</h4>
+          </div>
+          <p>Specs shown upfront so you can make the right call.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-links">
+      <a href="privacy.html">Privacy Policy</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Support</a>
+    </div>
+    <p>(c) 2026 Gaming Zone. Curated PC games, fast.</p>
+  </footer>
+
+  <script>
+    const toggle = document.querySelector(".nav-toggle");
+    const nav = document.getElementById("siteNav");
+    if(toggle && nav){
+      toggle.addEventListener("click", () => {
+        const isOpen = nav.classList.toggle("open");
+        toggle.classList.toggle("open", isOpen);
+        toggle.setAttribute("aria-expanded", String(isOpen));
+      });
+    }
+
+  </script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/firebase-auth.js"></script>
+</body>
+</html>
+
