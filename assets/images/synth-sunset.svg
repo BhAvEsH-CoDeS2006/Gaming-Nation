@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#100024"/>
+      <stop offset="52%" stop-color="#26043d"/>
+      <stop offset="76%" stop-color="#8f1239"/>
+      <stop offset="100%" stop-color="#f0144f"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="64%" r="34%">
+      <stop offset="0%" stop-color="#ff68b9" stop-opacity="0.92"/>
+      <stop offset="42%" stop-color="#ff3b8a" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#ff3b8a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="sun" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#ff5ca8"/>
+      <stop offset="100%" stop-color="#ff3069"/>
+    </linearGradient>
+    <linearGradient id="ridgeA" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b1859"/>
+      <stop offset="100%" stop-color="#17072e"/>
+    </linearGradient>
+    <linearGradient id="ridgeB" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#2a0f4a"/>
+      <stop offset="100%" stop-color="#100425"/>
+    </linearGradient>
+    <linearGradient id="ridgeC" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e0d3d"/>
+      <stop offset="100%" stop-color="#060018"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#sky)"/>
+  <ellipse cx="960" cy="620" rx="640" ry="320" fill="url(#sunGlow)"/>
+  <circle cx="960" cy="700" r="240" fill="url(#sun)"/>
+
+  <path d="M0 730 L130 770 L240 720 L350 760 L500 680 L640 760 L790 735 L940 780 L1090 760 L1240 690 L1360 760 L1500 640 L1680 720 L1820 690 L1920 710 L1920 1080 L0 1080 Z" fill="url(#ridgeA)"/>
+  <path d="M0 790 L170 860 L340 770 L520 860 L700 820 L840 880 L1010 790 L1180 860 L1340 780 L1500 860 L1710 760 L1860 800 L1920 790 L1920 1080 L0 1080 Z" fill="url(#ridgeB)"/>
+  <path d="M0 900 L220 930 L460 890 L700 950 L940 900 L1180 940 L1410 900 L1700 960 L1920 920 L1920 1080 L0 1080 Z" fill="url(#ridgeC)"/>
+</svg>

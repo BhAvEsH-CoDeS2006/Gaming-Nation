@@ -1,64 +1,61 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Gaming Zone</title>
+  <meta charset="UTF-8">
+  <title>ArcadeX</title>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="home-page">
   <div class="app-bg"></div>
   <div class="bg-overlay"></div>
 
-  <header class="site-header">
-    <h1 class="site-title">Gaming Zone</h1>
-    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
-      <span></span>
-      <span></span>
-      <span></span>
-    </button>
-    <nav class="site-nav" id="siteNav">
-      <a href="index.html" class="active">Home</a>
-      <a href="games.html">Games</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="login.html">Login</a>
-    </nav>
-  </header>
-
-  <main class="page">
-    <section class="hero">
-      <p class="eyebrow">New Season</p>
-      <h2>Best PC Games Library</h2>
-      <p class="sub">Click, explore, and launch your next adventure in seconds.</p>
-      <a href="games.html" class="btn">Browse Games</a>
-    </section>
-
-    <section class="featured">
-      <div class="featured-head">
-        <div>
-          <p class="eyebrow">Featured</p>
-          <h2>Top Picks This Week</h2>
+  <main class="page home-shell">
+    <section class="hero-stage reveal">
+      <header class="site-header">
+        <h1 class="site-title"><span class="site-mark">AX</span>Arcadex</h1>
+        <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="siteNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+        <nav class="site-nav" id="siteNav">
+          <a href="index.html" class="active">Home</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+          <a href="login.html">Login</a>
+        </nav>
+        <div class="header-tools">
+          <a href="login.html?mode=signup" class="btn ghost join-btn">Join Us</a>
         </div>
-        <div class="carousel-controls">
-          <button class="carousel-btn" id="featPrev" aria-label="Previous">&lsaquo;</button>
-          <button class="carousel-btn" id="featNext" aria-label="Next">&rsaquo;</button>
-        </div>
+      </header>
+
+      <div class="hero-scene">
+        <section class="hero">
+          <p class="eyebrow">Welcome to</p>
+          <h2>ArcadeX</h2>
+          <p class="sub">Create your squad, explore top-rated titles, and jump from discovery to play in seconds.</p>
+          <div class="hero-actions">
+            <a href="games.html" class="btn">Explore Now</a>
+            <a href="about.html" class="btn ghost">How It Works</a>
+          </div>
+        </section>
       </div>
-      <div class="featured-row" id="featuredRow"></div>
+
     </section>
 
-    <section class="feature-grid">
+    <section class="feature-grid reveal delay-1">
       <div class="feature-card">
-        <h3>Curated Titles</h3>
-        <p>Handpicked collection with performance notes and quick access.</p>
+        <h3>Seasonal Rotation</h3>
+        <p>Fresh spotlight every week so your library never feels stale.</p>
       </div>
       <div class="feature-card">
         <h3>Fast Discovery</h3>
-        <p>Clean layouts and smooth cards that keep the focus on gameplay.</p>
+        <p>Browse by rating and genre with focused cards and clean details.</p>
       </div>
       <div class="feature-card">
         <h3>Performance Ready</h3>
-        <p>Clear system requirements so you know what runs best.</p>
+        <p>System requirements are shown up front so you can launch without guesswork.</p>
       </div>
     </section>
   </main>
@@ -69,7 +66,7 @@
       <a href="terms.html">Terms</a>
       <a href="contact.html">Support</a>
     </div>
-    <p>(c) 2026 Gaming Zone. Curated PC games, fast.</p>
+    <p>(c) 2026 Arcadex. All rights reserved.</p>
   </footer>
 
   <script src="js/script.js"></script>
@@ -85,7 +82,8 @@
     }
 
   </script>
-  <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+  <script src="js/ambient-audio.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
   <script src="js/firebase-config.js"></script>
   <script src="js/firebase-auth.js"></script>

@@ -3,7 +3,8 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const auth = firebase.auth();
 
-  const authLinks = document.querySelectorAll('a[href="login.html"]');
+  const navAuthLink = document.querySelector('.site-nav a[href="login.html"]');
+  const joinCtas = document.querySelectorAll(".join-btn");
   const authStatus = document.getElementById("authStatus");
   const authError = document.getElementById("authError");
   const loginForm = document.getElementById("loginForm");
@@ -34,37 +35,43 @@ document.addEventListener("DOMContentLoaded", () => {
   }
 
   function setNavLoggedIn(user) {
-    if (!authLinks.length) return;
-    authLinks.forEach(link => {
-      const nav = link.closest(".site-nav");
-      const existing = nav ? nav.querySelector(".nav-user") : null;
-      const existingAvatar = nav ? nav.querySelector(".nav-avatar") : null;
-      if (user) {
-        if (nav && !existing) {
-          const avatar = document.createElement("span");
-          avatar.className = "nav-avatar";
-          avatar.textContent = getInitials(user.email);
-          nav.insertBefore(avatar, link);
-          const span = document.createElement("span");
-          span.className = "nav-user";
-          span.textContent = shortenEmail(user.email);
-          nav.insertBefore(span, link);
-        } else if (existing) {
-          existing.textContent = shortenEmail(user.email);
-          if (existingAvatar) existingAvatar.textContent = getInitials(user.email);
-        }
-        link.textContent = "Logout";
-        link.addEventListener("click", async (e) => {
-          e.preventDefault();
-          await auth.signOut();
-          window.location.href = "login.html";
-        }, { once: true });
-      } else {
-        link.textContent = "Login";
-        if (existing) existing.remove();
-        if (existingAvatar) existingAvatar.remove();
+    if (!navAuthLink) return;
+    const nav = navAuthLink.closest(".site-nav");
+    const existing = nav ? nav.querySelector(".nav-user") : null;
+    const existingAvatar = nav ? nav.querySelector(".nav-avatar") : null;
+
+    if (user) {
+      if (nav && !existing) {
+        const avatar = document.createElement("span");
+        avatar.className = "nav-avatar";
+        avatar.textContent = getInitials(user.email);
+        nav.insertBefore(avatar, navAuthLink);
+        const span = document.createElement("span");
+        span.className = "nav-user";
+        span.textContent = shortenEmail(user.email);
+        nav.insertBefore(span, navAuthLink);
+      } else if (existing) {
+        existing.textContent = shortenEmail(user.email);
+        if (existingAvatar) existingAvatar.textContent = getInitials(user.email);
       }
-    });
+
+      navAuthLink.textContent = "Logout";
+      navAuthLink.href = "#logout";
+      navAuthLink.onclick = async (e) => {
+        e.preventDefault();
+        await auth.signOut();
+        window.location.href = "login.html";
+      };
+      joinCtas.forEach((cta) => { cta.style.display = "none"; });
+      return;
+    }
+
+    navAuthLink.textContent = "Login";
+    navAuthLink.href = "login.html";
+    navAuthLink.onclick = null;
+    if (existing) existing.remove();
+    if (existingAvatar) existingAvatar.remove();
+    joinCtas.forEach((cta) => { cta.style.display = ""; });
   }
 
   auth.onAuthStateChanged((user) => {
